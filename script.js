@@ -1,5 +1,4 @@
 
-const API_KEY = window.OMDB_API_KEY;
 const searchInput = document.getElementById("searchInput");
 const searchBtn = document.getElementById("searchBtn");
 const movieContainer = document.getElementById("movieContainer");
@@ -17,8 +16,8 @@ async function searchMovies() {
 
     try {
         const response = await fetch(
-            `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(movieName)}`
-        );
+    `/api/search?title=${encodeURIComponent(movieName)}`
+);
 
         const data = await response.json();
 
